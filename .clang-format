@@ -1,0 +1,19 @@
+---
+Language: Cpp
+BasedOnStyle: LLVM
+AlignEscapedNewlines: Left
+AlwaysBreakTemplateDeclarations: Yes
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex:         '^<.*\.h>'
+    Priority:      1
+    CaseSensitive: false
+  - Regex:         '^<.*'
+    Priority:      2
+    CaseSensitive: false
+  - Regex:         '^".*'
+    Priority:      3
+    CaseSensitive: false
+IncludeIsMainRegex: '([-_](test|unittest))?$'
+KeepEmptyLinesAtTheStartOfBlocks: false
+PackConstructorInitializers: NextLine
