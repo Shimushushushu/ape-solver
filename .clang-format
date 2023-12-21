@@ -5,15 +5,26 @@ AlignEscapedNewlines: Left
 AlwaysBreakTemplateDeclarations: Yes
 IncludeBlocks: Regroup
 IncludeCategories:
-  - Regex:         '^<.*\.h>'
+  # local header
+  - Regex:         '^"\.+/.*'
     Priority:      1
     CaseSensitive: false
-  - Regex:         '^<.*'
+  # POSIX headers and standard C headers (not likely)
+  - Regex:         '^<.*\.h>'
     Priority:      2
     CaseSensitive: false
-  - Regex:         '^".*'
+  # standard C++ headers
+  - Regex:         '^<.*'
     Priority:      3
     CaseSensitive: false
-IncludeIsMainRegex: '([-_](test|unittest))?$'
+  # other headers in this project
+  - Regex:         '^"ffee/.*'
+    Priority:      5
+    CaseSensitive: false
+  # external libraries
+  - Regex:         '^".*'
+    Priority:      4
+    CaseSensitive: false
+IncludeIsMainRegex: '(_(test|unittest))?$'
 KeepEmptyLinesAtTheStartOfBlocks: false
 PackConstructorInitializers: NextLine

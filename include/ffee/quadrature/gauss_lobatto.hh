@@ -1,0 +1,18 @@
+#pragma once
+
+#include "ffee/types.hh"
+
+namespace ffee {
+
+namespace quadrature {
+
+namespace gauss_lobatto {
+
+Scalar point(Integer numPoints, Integer pointNum);
+Scalar weight(Integer numPoints, Integer pointNum);
+
+} // namespace gauss_lobatto
+
+} // namespace quadrature
+
+} // namespace ffee
