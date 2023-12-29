@@ -18,10 +18,10 @@ namespace gauss_lobatto {
 
 constexpr Integer _nMax = __PLACEHOLDER_NMAX__;
 
-constexpr Scalar _x[][__PLACEHOLDER_NMAX__] = {
+constexpr Scalar _x[][_nMax] = {
 __PLACEHOLDER_X__};
 
-constexpr Scalar _w[][__PLACEHOLDER_NMAX__] = {
+constexpr Scalar _w[][_nMax] = {
 __PLACEHOLDER_W__};
 
 } // namespace gauss_lobatto
