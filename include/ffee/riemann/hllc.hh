@@ -15,6 +15,7 @@ public:
   Hllc(const Hllc &) = delete;
   Hllc(Hllc &&) = delete;
 
+  [[deprecated("Use ConservedVariables2 instead.")]]
   ConservedVariables flux(const ConservedVariables &Ul,
                           const ConservedVariables &Ur) const;
   ConservedVariables2 flux(const ConservedVariables2 &Ul,

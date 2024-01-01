@@ -13,9 +13,9 @@ public:
 
   Integer operator()() const {
     Integer ret = 0;
-    for (Integer index = N; index > 0; index--) {
+    for (Integer i = N; i > 0; i--) {
       ret *= m_numPoints;
-      ret += m_indices[index - 1];
+      ret += m_indices[i - 1];
     }
     return ret;
   }
@@ -24,10 +24,10 @@ public:
 
   CartesianIterator &operator++() {
     m_indices[0]++;
-    for (Integer index = 0; index < N - 1; index++) {
-      if (m_indices[index] == m_numPoints) {
-        m_indices[index] = 0;
-        m_indices[index + 1]++;
+    for (Integer i = 0; i < N - 1; i++) {
+      if (m_indices[i] == m_numPoints) {
+        m_indices[i] = 0;
+        m_indices[i + 1]++;
       }
     }
     return (*this);

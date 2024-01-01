@@ -11,6 +11,7 @@ int main() {
   {
     CartesianIterator<0> itr{0};
     test::assertion(0 == itr[0]);
+    test::assertion(0 == itr());
     ++itr;
     test::assertion(itr.isEnd());
   }
@@ -19,6 +20,7 @@ int main() {
     CartesianIterator<1> itr{n};
     for (Integer i = 0; i < n; i++) {
       test::assertion(i == itr[0]);
+      test::assertion(i == itr());
       ++itr;
     }
     test::assertion(itr.isEnd());
@@ -30,6 +32,7 @@ int main() {
       for (Integer i = 0; i < n; i++) {
         test::assertion(i == itr[0]);
         test::assertion(j == itr[1]);
+        test::assertion(i + n * j == itr());
         ++itr;
       }
     }
@@ -44,6 +47,7 @@ int main() {
           test::assertion(i == itr[0]);
           test::assertion(j == itr[1]);
           test::assertion(k == itr[2]);
+          test::assertion(i + n * (j + n * k) == itr());
           ++itr;
         }
       }

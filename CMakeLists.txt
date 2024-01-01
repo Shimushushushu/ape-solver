@@ -31,6 +31,7 @@ function(add_ffee_test FILE)
   add_test(NAME ${TARGET_NAME} COMMAND ${TARGET_NAME})
 endfunction()
 
+add_ffee_test(test/iterator/boundary_iterator_test.cc)
 add_ffee_test(test/iterator/cartesian_iterator_test.cc)
 add_ffee_test(test/quadrature/gauss_lobatto_test.cc)
 add_ffee_test(test/riemann/hllc_test.cc)
