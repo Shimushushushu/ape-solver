@@ -10,6 +10,8 @@ namespace shape_function {
 class Lagrange {
 public:
   Lagrange(Integer numPoints);
+  Lagrange(const Lagrange &) = delete;
+  Lagrange(Lagrange &&) = delete;
 
   ADExpression evaluate(Integer pointNum, Scalar x) const;
 

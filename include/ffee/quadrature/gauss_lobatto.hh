@@ -9,6 +9,8 @@ namespace quadrature {
 class GaussLobatto {
 public:
   GaussLobatto(Integer numPoints);
+  GaussLobatto(const GaussLobatto &) = delete;
+  GaussLobatto(GaussLobatto &&) = delete;
 
   Scalar point(Integer pointNum) const;
   Scalar weight(Integer pointNum) const;

@@ -9,17 +9,16 @@ namespace ffee {
 
 namespace riemann {
 
-// ConservedVariables hllc(const ConservedVariables &Ul,
-//                         const ConservedVariables &Ur, Scalar gammaOfGas);
-
 class Hllc {
 public:
   Hllc(Scalar gammaOfGas);
+  Hllc(const Hllc &) = delete;
+  Hllc(Hllc &&) = delete;
 
   ConservedVariables flux(const ConservedVariables &Ul,
                           const ConservedVariables &Ur) const;
   ConservedVariables2 flux(const ConservedVariables2 &Ul,
-                          const ConservedVariables2 &Ur) const;
+                           const ConservedVariables2 &Ur) const;
 
 private:
   Scalar m_gammaOfGas;

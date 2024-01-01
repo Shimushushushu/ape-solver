@@ -8,6 +8,8 @@ template <Integer N>
 class CartesianIterator {
 public:
   CartesianIterator(Integer numPoints) : m_numPoints{numPoints}, m_indices{0} {}
+  CartesianIterator(const CartesianIterator &) = delete;
+  CartesianIterator(CartesianIterator &&) = delete;
 
   Integer operator()() const {
     Integer ret = 0;
