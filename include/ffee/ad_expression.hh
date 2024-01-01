@@ -6,8 +6,6 @@ namespace ffee {
 
 class ADExpression {
 public:
-  ADExpression(Scalar value = 0.0, Scalar derivative = 0.0);
-
   static ADExpression constant(Scalar value);
   static ADExpression monomial(Scalar value);
 
@@ -27,6 +25,8 @@ public:
   ADExpression operator/(const ADExpression &other) const;
 
 private:
+  ADExpression(Scalar value, Scalar derivative);
+
   Scalar m_value;
   Scalar m_derivative;
 };

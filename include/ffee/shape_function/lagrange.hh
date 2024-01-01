@@ -7,8 +7,16 @@ namespace ffee {
 
 namespace shape_function {
 
-ADExpression lagrange(Integer numPoints, Integer pointNum, Scalar x);
+class Lagrange {
+public:
+  Lagrange(Integer numPoints);
 
-}
+  ADExpression evaluate(Integer pointNum, Scalar x) const;
+
+private:
+  Integer m_numPoints;
+};
+
+} // namespace shape_function
 
 } // namespace ffee

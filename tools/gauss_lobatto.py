@@ -16,12 +16,12 @@ namespace quadrature {
 
 namespace gauss_lobatto {
 
-constexpr Integer _nMax = __PLACEHOLDER_NMAX__;
+constexpr Integer nMax = __PLACEHOLDER_NMAX__;
 
-constexpr Scalar _x[][_nMax] = {
+constexpr Scalar x[][nMax] = {
 __PLACEHOLDER_X__};
 
-constexpr Scalar _w[][_nMax] = {
+constexpr Scalar w[][nMax] = {
 __PLACEHOLDER_W__};
 
 } // namespace gauss_lobatto

@@ -7,13 +7,15 @@ namespace ffee {
 
 namespace shape_function {
 
-ADExpression lagrange(Integer numPoints, Integer pointNum, Scalar x0) {
-  ADExpression f = ADExpression::constant(1.0);
-  ADExpression x = ADExpression::monomial(x0);
-  Scalar xp = -1.0 + pointNum * 2.0 / (numPoints - 1);
-  for (Integer i = 0; i < numPoints; i++) {
+Lagrange::Lagrange(Integer numPoints) : m_numPoints{numPoints} {}
+
+ADExpression Lagrange::evaluate(Integer pointNum, Scalar x0) const {
+  auto f = ADExpression::constant(1.0);
+  auto x = ADExpression::monomial(x0);
+  auto xp = ADExpression::constant(-1.0 + pointNum * 2.0 / (m_numPoints - 1));
+  for (Integer i = 0; i < m_numPoints; i++) {
     if (i != pointNum) {
-      Scalar xi = -1.0 + i * 2.0 / (numPoints - 1);
+      auto xi = ADExpression::constant(-1.0 + i * 2.0 / (m_numPoints - 1));
       f *= (x - xi) / (xp - xi);
     }
   }

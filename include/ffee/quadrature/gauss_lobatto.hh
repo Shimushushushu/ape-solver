@@ -6,12 +6,23 @@ namespace ffee {
 
 namespace quadrature {
 
-namespace gauss_lobatto {
+class GaussLobatto {
+public:
+  GaussLobatto(Integer numPoints);
 
-Scalar point(Integer numPoints, Integer pointNum);
-Scalar weight(Integer numPoints, Integer pointNum);
+  Scalar point(Integer pointNum) const;
+  Scalar weight(Integer pointNum) const;
 
-} // namespace gauss_lobatto
+private:
+  Integer m_numPoints;
+};
+
+// namespace gauss_lobatto {
+
+// // Scalar point(Integer numPoints, Integer pointNum);
+// // Scalar weight(Integer numPoints, Integer pointNum);
+
+// } // namespace gauss_lobatto
 
 } // namespace quadrature
 

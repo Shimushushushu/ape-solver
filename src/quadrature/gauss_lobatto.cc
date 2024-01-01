@@ -10,21 +10,19 @@ namespace ffee {
 
 namespace quadrature {
 
-namespace gauss_lobatto {
-
-Scalar point(Integer numPoints, Integer pointNum) {
-  assert(numPoints <= _nMax);
-  assert(pointNum < numPoints);
-  return _x[numPoints - 2][pointNum];
+GaussLobatto::GaussLobatto(Integer numPoints) : m_numPoints{numPoints} {
+  assert(m_numPoints <= gauss_lobatto::nMax);
 }
 
-Scalar weight(Integer numPoints, Integer pointNum) {
-  assert(numPoints <= _nMax);
-  assert(pointNum < numPoints);
-  return _w[numPoints - 2][pointNum];
+Scalar GaussLobatto::point(Integer pointNum) const {
+  assert(pointNum < m_numPoints);
+  return gauss_lobatto::x[m_numPoints - 2][pointNum];
 }
 
-} // namespace gauss_lobatto
+Scalar GaussLobatto::weight(Integer pointNum) const {
+  assert(pointNum < m_numPoints);
+  return gauss_lobatto::w[m_numPoints - 2][pointNum];
+}
 
 } // namespace quadrature
 
