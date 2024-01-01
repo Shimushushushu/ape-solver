@@ -47,7 +47,7 @@ int main() {
     }
   }
 
-  Scalar epsilon = 1e-3;
+  Scalar epsilon = 1e-10;
   for (Integer i = 0; i < N; i++) {
     test::assertion(U[i].rho(), ffee::riemann::hllc::r[i], epsilon);
     test::assertion(U[i].rhou(), ffee::riemann::hllc::ru[i], epsilon);
