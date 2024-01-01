@@ -41,11 +41,11 @@ for n in range(2, nMax + 1):
     w = np.concatenate((w, 2 * [2 / (n * (n - 1))]))
     xArray = '  {'
     for _x in x:
-        xArray += str(_x) + ', '
+        xArray += '{:.15f}, '.format(_x)
     xArray += '},\n'
     wArray = '  {'
     for _w in w:
-        wArray += str(_w) + ', '
+        wArray += '{:.15f}, '.format(_w)
     wArray += '},\n'
     header = header.replace('__PLACEHOLDER_X__', xArray + '__PLACEHOLDER_X__')
     header = header.replace('__PLACEHOLDER_W__', wArray + '__PLACEHOLDER_W__')
