@@ -46,6 +46,10 @@ public:
 
   Integer size() const { return m_numPoints; }
 
+  Integer faceIndex() const {
+    return m_indices[N - 1];
+  }
+
   Integer cartesianIndex() const {
     Integer ret = 0;
     for (Integer i = N; i > 0; i--) {

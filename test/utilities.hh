@@ -1,6 +1,9 @@
 #pragma once
 
 #include <cstdlib>
+#include <source_location>
+
+#include "fmt/core.h"
 
 #include "ffee/types.hh"
 
@@ -14,17 +17,19 @@ inline bool approximate(ffee::Scalar lhs, ffee::Scalar rhs,
   return diff < epsilon;
 }
 
-inline void assertion(bool x) {
+inline void assertion(bool x, const std::source_location location =
+                                  std::source_location::current()) {
   if (!x) {
+    fmt::println(stderr, "{}:{}:{}: Assertion failed.", location.file_name(),
+                 location.line(), location.column());
     std::abort();
   }
 }
 
-inline void assertion(ffee::Scalar lhs, ffee::Scalar rhs,
-                      ffee::Scalar epsilon = 1e-10) {
-  if (!approximate(lhs, rhs, epsilon)) {
-    std::abort();
-  }
+inline void assertion(
+    ffee::Scalar lhs, ffee::Scalar rhs, ffee::Scalar epsilon = 1e-10,
+    const std::source_location location = std::source_location::current()) {
+  assertion(approximate(lhs, rhs, epsilon), location);
 }
 
 } // namespace test

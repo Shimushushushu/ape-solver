@@ -15,10 +15,12 @@ int main() {
     test::assertion(0 == itr[0]);
     test::assertion(0 == itr());
     test::assertion(0 == itr.cartesianIndex());
+    test::assertion(0 == itr.faceIndex());
     ++itr;
     test::assertion((n - 1) == itr[0]);
     test::assertion(1 == itr());
     test::assertion((n - 1) == itr.cartesianIndex());
+    test::assertion(1 == itr.faceIndex());
     ++itr;
     test::assertion(itr.isEnd());
   }
@@ -29,6 +31,7 @@ int main() {
     for (Integer l = 0; l < 2 * 2; l++) {
       for (Integer i = 0; i < n; i++) {
         test::assertion((l * n + i) == itr());
+        test::assertion(l == itr.faceIndex());
         switch (l) {
         case 0:
           test::assertion(0 == itr[0]);
@@ -56,7 +59,7 @@ int main() {
         ++itr;
       }
     }
-    // test::assertion(itr.isEnd());
+    test::assertion(itr.isEnd());
   }
 
   for (Integer n = 1; n < 10; n++) {
@@ -65,6 +68,7 @@ int main() {
       for (Integer j = 0; j < n; j++) {
         for (Integer i = 0; i < n; i++) {
           test::assertion((l * n * n + i + n * j) == itr());
+          test::assertion(l == itr.faceIndex());
           switch (l) {
           case 0:
             test::assertion(0 == itr[0]);
